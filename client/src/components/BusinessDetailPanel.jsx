@@ -333,7 +333,7 @@ export default function BusinessDetailPanel({
           <motion.div key="place" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.18 }} className="flex-1 overflow-y-auto">
             <div className="hidden md:block sticky top-0 z-20 h-0">
               <button type="button" onClick={() => onClose()} aria-label="Kembali ke hasil pencarian"
-                className="absolute top-3 right-3 grid place-items-center size-9 rounded-full shadow-md bg-white text-slate-800 hover:bg-slate-100"><X size={18}/></button>
+                className="absolute top-1 right-2 grid place-items-center size-9 rounded-full shadow-sm bg-white text-slate-800 hover:bg-slate-100"><X size={18}/></button>
             </div>
             <div className="relative h-48 md:h-60 bg-blue-100">
               {photo && photo !== failedPhoto ? (
@@ -363,14 +363,14 @@ export default function BusinessDetailPanel({
             </div>
 
             {/* tab */}
-            <div className="sticky top-0 md:pr-14 z-10 bg-white mt-3 border-b border-blue-200 flex px-2" role="tablist" aria-label="Bagian detail usaha">
+            <div className="sticky top-0 md:h-[45px] md:pr-13 z-10 bg-white mt-3 border-b border-blue-200 flex px-2" role="tablist" aria-label="Bagian detail usaha">
               {TABS.map((t) => (
                 <button
                   key={t.key}
                   role="tab"
                   aria-selected={tab === t.key}
                   onClick={() => setTab(t.key)}
-                  className={`relative flex-1 py-3 text-sm font-semibold transition-colors ${tab === t.key ? 'text-navy-800' : 'text-navy-500 hover:text-navy-700'}`}
+                  className={`relative flex-1 py-3 md:py-0 text-sm font-semibold transition-colors ${tab === t.key ? 'text-navy-800' : 'text-navy-500 hover:text-navy-700'}`}
                 >
                   {t.label}
                   {tab === t.key && <motion.span layoutId="place-tab" className="absolute bottom-0 inset-x-4 h-[3px] bg-navy-800 rounded-t-full" />}
@@ -415,10 +415,10 @@ export default function BusinessDetailPanel({
                   )}
 
                   {biz.description && (
-                    <p className="px-6 pb-4 text-sm text-navy-700 leading-relaxed line-clamp-3">
-                      {biz.description}{' '}
+                    <div className="px-6 pb-4 text-sm text-navy-700 leading-relaxed">
+                      <p className="line-clamp-3">{biz.description}</p>
                       <button type="button" onClick={() => setTab('tentang')} className="font-semibold text-info hover:underline">Selengkapnya</button>
-                    </p>
+                    </div>
                   )}
 
                   {services.length > 0 && (

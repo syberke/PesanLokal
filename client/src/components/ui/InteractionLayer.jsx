@@ -54,7 +54,10 @@ export default function InteractionLayer() {
   const dot = useRef(null);
   const ring = useRef(null);
   const labelRef = useRef(null);
-  const [enabled] = useState(() => typeof window !== 'undefined' && finePointer() && !prefersReducedMotion());
+  const [canUseCursor] = useState(() => typeof window !== 'undefined' && finePointer() && !prefersReducedMotion());
+  const { pathname } = useLocation();
+  // Keep the pointer exactly on the click target for map search, pins and detail controls.
+  const enabled = canUseCursor && !/^\/explore\/?$/.test(pathname);
   useReveal();
 
   useEffect(() => {

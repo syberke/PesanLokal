@@ -98,15 +98,15 @@ export default function SearchBox({ value, onChange, onSubmit, onPickPlace, pool
   };
 
   const shell = floating
-    ? 'h-[52px] md:h-12 bg-white rounded-full pl-1.5 md:pl-5 pr-1.5 ring-1 ring-navy-900/10 shadow-lg shadow-navy-900/15 focus-within:ring-navy-500'
-    : 'bg-white rounded-full pl-5 pr-1 h-12 ring-1 ring-slate-200 focus-within:bg-white focus-within:ring-navy-500';
+    ? 'h-[52px] md:h-12 bg-white pl-1.5 md:pl-4 pr-1.5 ring-1 ring-navy-900/10 shadow-lg shadow-navy-900/15 focus-within:ring-navy-500'
+    : 'bg-white pl-4 pr-1 h-12 ring-1 ring-slate-200 focus-within:bg-white focus-within:ring-navy-500';
   const showList = open && items.length > 0;
   const firstQuery = items.findIndex((x) => x.kind === 'query');
   const firstPopular = items.findIndex((x) => x.kind === 'popular');
 
   return (
     <div ref={wrap} className="relative">
-      <div className={`flex items-center gap-1.5 transition-colors ${shell} ${showList && !floating ? '!rounded-b-none !bg-white !ring-navy-900/15' : ''}`}>
+      <div className={`flex items-center gap-1.5 transition-colors ${shell} ${showList && !floating ? 'rounded-t-2xl !bg-white !ring-navy-900/15' : 'rounded-full'}`}>
         {floating
           ? <BackButton variant="ghost" label="" onClick={onBack} className="md:hidden shrink-0 !rounded-full" />
           : null}
@@ -138,14 +138,14 @@ export default function SearchBox({ value, onChange, onSubmit, onPickPlace, pool
           <Search size={19} aria-hidden="true" />
         </button>
         {value && (
-          <button type="button" onClick={() => { onChange(''); onSubmit(''); setOpen(false); input.current?.blur(); }} className="p-2 text-navy-500 hover:text-navy-800" aria-label="Hapus pencarian">
+          <button type="button" onClick={() => { onChange(''); onSubmit(''); setOpen(false); input.current?.blur(); }} className="grid size-9 shrink-0 place-items-center rounded-full text-navy-500 hover:bg-blue-50 hover:text-navy-800" aria-label="Hapus pencarian">
             <X size={16} />
           </button>
         )}
       </div>
 
       {showList && (
-        <ul id={listId} role="listbox" aria-label="Saran pencarian" className={`absolute left-0 right-0 top-full z-[1300] bg-white shadow-lg shadow-navy-900/10 ring-1 ring-navy-900/15 py-1 overflow-y-auto ${floating ? 'mt-2 rounded-2xl max-h-[48dvh]' : 'rounded-b-xl max-h-[60vh]'}`}>
+        <ul id={listId} role="listbox" aria-label="Saran pencarian" className={`absolute left-0 right-0 top-full z-[1300] bg-white shadow-lg shadow-navy-900/10 ring-1 ring-navy-900/15 py-1 overflow-y-auto ${floating ? 'mt-2 rounded-2xl max-h-[48dvh]' : 'rounded-b-2xl max-h-[60dvh]'}`}>
           {items.map((it, i) => {
             const sel = i === active;
             const base = `flex items-center gap-3 px-4 py-2 cursor-pointer ${sel ? 'bg-blue-100' : 'hover:bg-blue-50'}`;
