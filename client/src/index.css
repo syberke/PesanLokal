@@ -118,10 +118,17 @@ select:focus-visible {
 .animate-pop { animation: pop .25s cubic-bezier(.34, 1.56, .64, 1) both; }
 
 /* kursor kustom (hanya mouse); form & peta tetap memakai kursor bawaan */
-html.has-custom-cursor,
-html.has-custom-cursor :where(*:not(input, textarea, select, [contenteditable="true"], .leaflet-container, .leaflet-container *)) {
+html.has-custom-cursor:not(:has(dialog:modal)),
+html.has-custom-cursor:not(:has(dialog:modal)) :where(*:not(input, textarea, select, [contenteditable="true"], .leaflet-container, .leaflet-container *)) {
   cursor: none !important;
 }
+/* Dialog modal berada di atas kursor kustom, jadi gunakan kursor bawaan selama terbuka. */
+html.has-custom-cursor:has(dialog:modal) :is(.cursor-ring, .cursor-dot, .cursor-ripple) {
+  display: none !important;
+}
+dialog:modal::backdrop { cursor: auto; }
+dialog:modal button:enabled { cursor: pointer; }
+dialog:modal button:disabled { cursor: default; }
 .cursor-ring, .cursor-dot {
   position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; border-radius: 9999px; will-change: transform;
 }
